@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Page Not Found</title>
+  <style>
+    :root {
+        --bg-color: #f8fafc;
+        --card-bg: #ffffff;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --accent-color: #4f46e5;
+        --border-color: #e2e8f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #818cf8;
+            --border-color: #334155;
+        }
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+        text-align: center;
+        max-width: 500px;
+        width: 100%;
+        padding: 40px 24px;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    }
+
+    .error-code {
+        font-size: 6rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--accent-color);
+        margin-bottom: 16px;
+        letter-spacing: -0.05em;
+    }
+
+    .error-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .error-message {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 32px;
+    }
+
+    .illustration {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 24px auto;
+        color: var(--accent-color);
+    }
+
+    .btn {
+        display: inline-block;
+        background-color: var(--text-primary);
+        color: var(--card-bg);
+        padding: 12px 24px;
+        font-weight: 600;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+        opacity: 0.9;
+    }
+
+    .btn:active {
+        transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Map/Compass Search Icon -->
+  <svg class="illustration" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.446l6-2.7a2.25 2.25 0 001.247-2.018V4.922a2.25 2.25 0 00-3.247-2.018L15 5.25l-6-2.7a2.25 2.25 0 00-1.994 0l-6 2.7A2.25 2.25 0 001.25 7.268v11.604a2.25 2.25 0 003.247 2.018L9 18.75l6 2.7a2.25 2.25 0 001.994 0z" />
+  </svg>
+
+  <div class="error-code">404</div>
+  <h1 class="error-title">Page Not Found</h1>
+  <p class="error-message">
+    Sorry, we couldn't find the page you're looking for. It might have been moved, deleted, or perhaps it never existed in the first place.
+  </p>
+
+  <a href="/" class="btn">Take Me Home</a>
+</div>
+
+</body>
+</html>

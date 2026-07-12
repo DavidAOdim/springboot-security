@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spring Boot Security 3.x Tutorial</title>
+  <style>
+    /* Modern Reset & Base Styles */
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.6;
+        color: #2d3748;
+        background-color: #f7fafc;
+        padding: 0;
+    }
+
+    /* Container & Layout */
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    header {
+        margin-bottom: 40px;
+        border-bottom: 2px solid #e2e8f0;
+        padding-bottom: 20px;
+    }
+
+    .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .badge {
+        background-color: #6db33f; /* Spring Green */
+        color: white;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-weight: bold;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        color: #1a202c;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+        color: #718096;
+    }
+
+    /* Typography & Sectioning */
+    h2 {
+        font-size: 1.75rem;
+        color: #2d3748;
+        margin: 32px 0 16px 0;
+    }
+
+    p {
+        margin-bottom: 16px;
+    }
+
+    /* Callouts / Alerts */
+    .callout {
+        background-color: #ebf8ff;
+        border-left: 4px solid #3182ce;
+        padding: 16px;
+        border-radius: 0 4px 4px 0;
+        margin: 24px 0;
+    }
+
+    .callout-title {
+        font-weight: bold;
+        color: #2b6cb0;
+        margin-bottom: 4px;
+    }
+
+    .callout.warning {
+        background-color: #fffaf0;
+        border-left-color: #dd6b20;
+    }
+
+    .callout.warning .callout-title {
+        color: #dd6b20;
+    }
+
+    /* Code Blocks */
+    pre {
+        background-color: #1a202c;
+        color: #f7fafc;
+        padding: 20px;
+        border-radius: 6px;
+        overflow-x: auto;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+        font-size: 0.9rem;
+        margin: 20px 0;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    code {
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+        background-color: #edf2f7;
+        color: #e53e3e;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+    }
+
+    pre code {
+        background-color: transparent;
+        color: inherit;
+        padding: 0;
+        font-size: inherit;
+    }
+
+    .keyword { color: #f6ad55; }
+    .annotation { color: #fc8181; }
+    .comment { color: #718096; font-style: italic; }
+
+    /* Step-by-Step Architecture Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 24px 0;
+        background: white;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+        background-color: #edf2f7;
+        font-weight: 600;
+        color: #4a5568;
+    }
+
+    /* Footer */
+    footer {
+        margin-top: 60px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #a0aec0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo-area">
+      <span class="badge">Spring Boot 3.x</span>
+      <span class="badge" style="background-color: #4a5568;">Security</span>
+    </div>
+    <h1>Form-Based Authentication Guide</h1>
+    <p class="subtitle">A step-by-step developer tutorial for securing your REST APIs and Web applications.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. The Security Filter Chain</h2>
+      <p>Spring Security acts as a massive wall of filters intercepting requests before they reach your <code>@RestController</code>. In modern Spring Security configurations, we no longer extend <code>WebSecurityConfigurerAdapter</code>. Instead, we use a component-based approach by declaring a <code>SecurityFilterChain</code> bean.</p>
+
+      <div class="callout">
+        <div class="callout-title">Key Concept: Architecture Change</div>
+        Spring Boot 3.x relies heavily on lambda-based configurations for customizing the HTTP security pipeline, completely removing the old fluid chaining methods.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Configuring the Security Configuration Class</h2>
+      <p>Create a class named <code>SecurityConfig.java</code> in your configuration package. This class will handle your authorization rules and setup basic form login options.</p>
+
+      <pre><code><span class="annotation">@Configuration</span>
+<span class="annotation">@EnableWebSecurity</span>
+<span class="keyword">public class</span> <span style="color: #63b3ed;">SecurityConfig</span> {
+
+    <span class="annotation">@Bean</span>
+    <span class="keyword">public</span> SecurityFilterChain <span style="color: #f6e05e;">securityFilterChain</span>(HttpSecurity http) <span class="keyword">throws</span> Exception {
+        http
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(<span style="color: #9f7aea;">"/public/**"</span>).permitAll()
+                .anyRequest().authenticated()
+            )
+            .formLogin(form -> form
+                .loginPage(<span style="color: #9f7aea;">"/login"</span>)
+                .permitAll()
+            );
+
+        <span class="keyword">return</span> http.build();
+    }
+}</code></pre>
+    </section>
+
+    <section>
+      <h2>3. User Roles & Filters</h2>
+      <p>The core building blocks map incoming HTTP requests down to specific authentication components. Below is a map of responsibilities in a standard setup:</p>
+
+      <table>
+        <thead>
+        <tr>
+          <th>Component</th>
+          <th>Responsibility</th>
+          <th>Default Implementation</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td><code>SecurityFilterChain</code></td>
+          <td>Intercepts incoming requests and processes filter passes.</td>
+          <td>DefaultSecurityFilterChain</td>
+        </tr>
+        <tr>
+          <td><code>UserDetailsService</code></td>
+          <td>Retrieves core user metadata (passwords, authorities).</td>
+          <td>InMemoryUserDetailsManager</td>
+        </tr>
+        <tr>
+          <td><code>PasswordEncoder</code></td>
+          <td>Encodes raw passwords safely using strong cryptographic hashing.</td>
+          <td>BCryptPasswordEncoder</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class="callout warning">
+        <div class="callout-title">Production Warning!</div>
+        Never hardcode usernames and credentials inside your configuration classes using in-memory configurations for real production environments. Use a secure database abstraction layer via Spring Data JPA.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Spring Boot Security Tutorial Project &copy; 2026. Built with semantic HTML & Custom CSS.</p>
+  </footer>
+</div>
+
+</body>
+</html>
