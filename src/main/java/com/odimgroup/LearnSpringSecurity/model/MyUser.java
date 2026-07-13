@@ -12,7 +12,7 @@ public class MyUser { //called MyUser b/c java already has a User class
     private Long id;
     private String username;
     private String password;
-    private String role;
+    private String role; //Eg: ADMIN,USER
 
     public Long getId() {
         return id;
