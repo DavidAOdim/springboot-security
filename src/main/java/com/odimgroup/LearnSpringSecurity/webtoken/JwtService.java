@@ -1,5 +1,6 @@
 package com.odimgroup.LearnSpringSecurity.webtoken;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -15,7 +16,7 @@ import java.util.concurrent.TimeUnit;
 
 @Service
 public class JwtService {
-    private static final String SECRET = "205C586E25A8B2EE95694D3CF942955A346FC2D6750B18E2D44AA6359E6DD1B9093BF43B77DF96EFE35D9EE3F33E383D0FA689EEA4AE508FD2ACF44A6579158C";
+    private static final String SECRET = "205C586E25A8B2EE95694D3CF942955A346FC2D6750B18E2D44AA6359E6DD1B9093BF43B77DF96EFE35D9EE3F33E383D0FA689EEA4AE508FD2ACF44A6579158C"; //used to verify jwt signature
     private static final long VALIDITY = TimeUnit.MINUTES.toMillis(30);
 
     public String generateToken(UserDetails userDetails) {
@@ -34,5 +35,23 @@ public class JwtService {
     private SecretKey generateKey() {
         byte[] decodedKey = Base64.getDecoder().decode(SECRET);
         return Keys.hmacShaKeyFor(decodedKey);
+    }
+
+    public String extractUsername(String jwt) {
+        Claims claims = getClaims(jwt);
+        return claims.getSubject();
+    }
+
+    private Claims getClaims(String jwt) {
+        return Jwts.parser()
+                .verifyWith(generateKey())
+                .build()
+                .parseSignedClaims(jwt)
+                .getPayload();
+    }
+
+    public boolean isTokenValid(String jwt) {
+        Claims claims = getClaims(jwt);
+        return claims.getExpiration().after(Date.from(Instant.now()));
     }
 }
